@@ -1,0 +1,40 @@
+{
+  "snapshotTimeoutMs": 10000,
+  "maxFrameAgeSec": 30,
+  "cameras": [
+    {
+      "id": "front-door",
+      "name": "Front Door",
+      "protocol": "rtsp",
+      "url": "rtsp://admin:password@192.168.1.100:554/stream1",
+      "snapshotUrl": "http://192.168.1.100/snapshot.jpg",
+      "allowPtz": false
+    },
+    {
+      "id": "parking",
+      "name": "Parking Lot",
+      "protocol": "rtsp",
+      "url": "rtsp://admin:password@192.168.1.101:554/ch0",
+      "onvif": {
+        "url": "http://192.168.1.101:80/onvif/device_service",
+        "username": "admin",
+        "password": "password",
+        "profileToken": "Profile_1"
+      },
+      "allowPtz": true,
+      "motionThreshold": 2.5
+    },
+    {
+      "id": "entrance-hls",
+      "name": "Entrance (HLS)",
+      "protocol": "hls",
+      "url": "http://192.168.1.102/hls/stream.m3u8"
+    },
+    {
+      "id": "lobby-http",
+      "name": "Lobby (HTTP snapshot)",
+      "protocol": "http",
+      "url": "http://192.168.1.103/snapshot.jpg"
+    }
+  ]
+}
